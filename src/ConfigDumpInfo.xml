@@ -5,9 +5,9 @@
 		<Metadata name="CommonModule.Zod" id="2b135128-d5a0-4165-a695-170fa0d7e17e" configVersion="e6ab9ad37537357a56a7d7b65f94f4cd746e21e8"/>
 		<Metadata name="CommonModule.Zod.Module" id="2b135128-d5a0-4165-a695-170fa0d7e17e.0" configVersion="bf1512cea57f925c5773d696464a6c198c260ca0"/>
 		<Metadata name="CommonModule.ZodX" id="46ec4a7c-4f24-43a0-90cb-de175975cf18" configVersion="a935be7999339217b0b0875f269f34e1b18b0c2a"/>
-		<Metadata name="CommonModule.ZodX.Module" id="46ec4a7c-4f24-43a0-90cb-de175975cf18.0" configVersion="3732c375d87b243c61c855d631a455b4bc4d0946"/>
+		<Metadata name="CommonModule.ZodX.Module" id="46ec4a7c-4f24-43a0-90cb-de175975cf18.0" configVersion="80586c08a2147a0926ce197c4f28906126a8a6ab"/>
 		<Metadata name="CommonModule.ZodXТесты" id="b6d1239f-8ac2-4987-93fc-d0fa965345d8" configVersion="7913944d5b896d03822c5b9b24479c92a5cca0a9"/>
-		<Metadata name="CommonModule.ZodXТесты.Module" id="b6d1239f-8ac2-4987-93fc-d0fa965345d8.0" configVersion="35e7038ab7b94cef813aa020c93c2ab7becdb5a3"/>
+		<Metadata name="CommonModule.ZodXТесты.Module" id="b6d1239f-8ac2-4987-93fc-d0fa965345d8.0" configVersion="e55dd94f5e28c217e0d0ef0e456f4ee7d35c3c24"/>
 		<Metadata name="CommonModule.Zod_АдаптерТрансформераТесты" id="3e58219d-e413-4890-a5b3-b645e857df97" configVersion="0615d150130f2517bc908dfe853fc4e80ec3d620"/>
 		<Metadata name="CommonModule.Zod_АдаптерТрансформераТесты.Module" id="3e58219d-e413-4890-a5b3-b645e857df97.0" configVersion="060f321929948ff23e385833a6828c1236cc00a2"/>
 		<Metadata name="CommonModule.Zod_БулевоТесты" id="c125259e-5122-4180-bf73-aef657ccc36a" configVersion="f8c31c653eaa44309d6bd838c587e87ed8254622"/>
@@ -56,28 +56,30 @@
 		<Metadata name="CommonModule.Zod_УтилитыТесты.Module" id="aad09df8-9566-43fd-9618-8de03ab1a665.0" configVersion="2fd542478fe08c72ad7e22893fe491b9bb60efd6"/>
 		<Metadata name="CommonModule.Zod_ЧислоТесты" id="a95df683-805c-4065-a645-f95ca3072e43" configVersion="01bda62be39641a2257d72a1fb5fba5e9180224c"/>
 		<Metadata name="CommonModule.Zod_ЧислоТесты.Module" id="a95df683-805c-4065-a645-f95ca3072e43.0" configVersion="96329db059bae9638897256ae1c615746070e3eb"/>
-		<Metadata name="Configuration.zod_1c" id="36d7434f-8f08-422c-b6f9-7f8510a273e6" configVersion="7259279b71c13d84f3be60db79408ba4a9230568"/>
+		<Metadata name="Configuration.zod_1c" id="36d7434f-8f08-422c-b6f9-7f8510a273e6" configVersion="7c9cf709d29fa66c93e72a34363ec9561b81fe76"/>
 		<Metadata name="DataProcessor.ZodX_Локализация" id="a21710ef-cc40-41b7-9762-94b3102fafbe" configVersion="5db496650101eacbcb2027549c93bfd867f0f010"/>
 		<Metadata name="DataProcessor.ZodX_Локализация.ObjectModule" id="a21710ef-cc40-41b7-9762-94b3102fafbe.0" configVersion="4fa514504b1715378af6ce8476c7bdf4e277e514"/>
 		<Metadata name="DataProcessor.ZodX_Обертка" id="cf18d7e2-62de-4c7c-acad-50349ce4c7a3" configVersion="e44ae62ca5d5202e4a52238d790dd53d2dfe297c"/>
-		<Metadata name="DataProcessor.ZodX_Обертка.ObjectModule" id="cf18d7e2-62de-4c7c-acad-50349ce4c7a3.0" configVersion="4d8e8d3c0c38c81a93e4af8bc379eb0513c33de0"/>
+		<Metadata name="DataProcessor.ZodX_Обертка.ObjectModule" id="cf18d7e2-62de-4c7c-acad-50349ce4c7a3.0" configVersion="8e3c1da611f9174e07fdb5f5db9dcdf97bb249bd"/>
 		<Metadata name="DataProcessor.ZodX_Приведение" id="e6c46593-2964-4976-a1bc-43507ac2ed7b" configVersion="e7329eba3367eec216ca3ad7d056bee0dbc5cfa7"/>
 		<Metadata name="DataProcessor.ZodX_Приведение.ObjectModule" id="e6c46593-2964-4976-a1bc-43507ac2ed7b.0" configVersion="d88546d66279462ad58fce9a81fdc705404fba3f"/>
-		<Metadata name="DataProcessor.ZodX_Псевдонимы" id="d35e7184-2722-42a4-bc9b-c23c8a166f80" configVersion="8838f793f3d3ac829bc19f4f363c10ec952655c2"/>
-		<Metadata name="DataProcessor.ZodX_Псевдонимы.ObjectModule" id="d35e7184-2722-42a4-bc9b-c23c8a166f80.0" configVersion="65a756710f304e9c18e41393dbabe268bd721d30"/>
+		<Metadata name="DataProcessor.ZodX_ПсевдонимыВхода" id="d35e7184-2722-42a4-bc9b-c23c8a166f80" configVersion="a68b1482dbd6bd326380fc6568ac41934c13c1da"/>
+		<Metadata name="DataProcessor.ZodX_ПсевдонимыВхода.ObjectModule" id="d35e7184-2722-42a4-bc9b-c23c8a166f80.0" configVersion="39f927a5ee9974099aa72c5881630d94640d8736"/>
+		<Metadata name="DataProcessor.ZodX_ПсевдонимыВыхода" id="6b653aca-6696-4756-9bbf-d4575dac2ef9" configVersion="65258b00e4c5e4888a423594ef59adfd5caf393c"/>
+		<Metadata name="DataProcessor.ZodX_ПсевдонимыВыхода.ObjectModule" id="6b653aca-6696-4756-9bbf-d4575dac2ef9.0" configVersion="9649da5df57f161ab47b51fe09bd31765a6f408c"/>
 		<Metadata name="DataProcessor.ZodX_РезолверЗначений" id="3768cd18-e235-4e9c-a667-c967f2638011" configVersion="f0d46566330dc51acd5d929410450894d2836507"/>
-		<Metadata name="DataProcessor.ZodX_РезолверЗначений.ObjectModule" id="3768cd18-e235-4e9c-a667-c967f2638011.0" configVersion="745797f583962596ec1fc19207bae628312708c5"/>
+		<Metadata name="DataProcessor.ZodX_РезолверЗначений.ObjectModule" id="3768cd18-e235-4e9c-a667-c967f2638011.0" configVersion="936c8d899bf3d3a33112ff7b1f10ff178358b0ba"/>
 		<Metadata name="DataProcessor.ZodX_ТестовыйПлагин" id="36abd9a3-8f91-4622-bdd5-444be9b3b5ec" configVersion="fb147fdaa08e9708959b41b3dc286f974bfb996f"/>
 		<Metadata name="DataProcessor.ZodX_ТестовыйПлагин.ObjectModule" id="36abd9a3-8f91-4622-bdd5-444be9b3b5ec.0" configVersion="1b79bee72bee2d2a3206741fd007f70d9bc0a154"/>
 		<Metadata name="DataProcessor.ZodX_ТестовыйРезолвер" id="51df9888-a4ae-4aef-b54b-65e7be441a22" configVersion="a0118af06231c30722d43ae9031ca792adf37bd2"/>
-		<Metadata name="DataProcessor.ZodX_ТестовыйРезолвер.ManagerModule" id="51df9888-a4ae-4aef-b54b-65e7be441a22.2" configVersion="046beb65bccaf565f0550077cb1c5bb350de6a56"/>
-		<Metadata name="DataProcessor.ZodX_ТестовыйРезолвер.ObjectModule" id="51df9888-a4ae-4aef-b54b-65e7be441a22.0" configVersion="2cb3e82be5521cecf131ff8fe425ef73a93680a1"/>
+		<Metadata name="DataProcessor.ZodX_ТестовыйРезолвер.ManagerModule" id="51df9888-a4ae-4aef-b54b-65e7be441a22.2" configVersion="06a97df6b9141acdacdfbf1b23460dfb9cd57163"/>
+		<Metadata name="DataProcessor.ZodX_ТестовыйРезолвер.ObjectModule" id="51df9888-a4ae-4aef-b54b-65e7be441a22.0" configVersion="81ca0a0fa2fbe0e469ffc99e66cc95700e246e80"/>
 		<Metadata name="DataProcessor.Zod_АдаптерТрансформера" id="57818f58-cb4b-494d-990b-4fd5b85f564e" configVersion="7fce705e5cd5104bbaf1f4039737fa8040f55a69"/>
 		<Metadata name="DataProcessor.Zod_АдаптерТрансформера.ObjectModule" id="57818f58-cb4b-494d-990b-4fd5b85f564e.0" configVersion="37ba175310885ca357077875eecbf78116c6193b"/>
 		<Metadata name="DataProcessor.Zod_Проверка_ИНН" id="4ef34fbb-3755-4470-8ae1-8b628f6d3f63" configVersion="36310480c9d0f29a52b4d57b6fdca4c2b3dc8e34"/>
 		<Metadata name="DataProcessor.Zod_Проверка_ИНН.ObjectModule" id="4ef34fbb-3755-4470-8ae1-8b628f6d3f63.0" configVersion="7a89466350bcde97676817cb7dbae33ada9fe46a"/>
 		<Metadata name="DataProcessor.Zod_Схема" id="d392563f-d408-4652-8fbd-1f2233ec6519" configVersion="42b6cc37ee50c47e2cea7e0b29dfb5bfc3512854"/>
-		<Metadata name="DataProcessor.Zod_Схема.ObjectModule" id="d392563f-d408-4652-8fbd-1f2233ec6519.0" configVersion="5cabd787e0506a474fc840321dd27265781ae880"/>
+		<Metadata name="DataProcessor.Zod_Схема.ObjectModule" id="d392563f-d408-4652-8fbd-1f2233ec6519.0" configVersion="81c391ae3f23bf417f5633027dc06c431618a612"/>
 		<Metadata name="DataProcessor.Zod_Тест_Проверка" id="7c18e06f-dd9d-4ae2-bff3-56fc510013ec" configVersion="68a828757dc2dcf85f7b7376f9ef644ab5614c0b"/>
 		<Metadata name="DataProcessor.Zod_Тест_Проверка.ObjectModule" id="7c18e06f-dd9d-4ae2-bff3-56fc510013ec.0" configVersion="f9f6ca01a23685c64e28fe0d66aa1d74fe68e3db"/>
 		<Metadata name="DataProcessor.Zod_Тест_ПроверкаСИсключением" id="24599b8a-1214-4999-b921-a7dfc6bb1c4f" configVersion="abd09b6bea444248652c138ccca55406a101c049"/>

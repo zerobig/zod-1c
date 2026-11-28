@@ -104,7 +104,8 @@
 			<DataProcessor>ZodX_Локализация</DataProcessor>
 			<DataProcessor>ZodX_Обертка</DataProcessor>
 			<DataProcessor>ZodX_Приведение</DataProcessor>
-			<DataProcessor>ZodX_Псевдонимы</DataProcessor>
+			<DataProcessor>ZodX_ПсевдонимыВхода</DataProcessor>
+			<DataProcessor>ZodX_ПсевдонимыВыхода</DataProcessor>
 			<DataProcessor>ZodX_РезолверЗначений</DataProcessor>
 			<DataProcessor>ZodX_ТестовыйПлагин</DataProcessor>
 			<DataProcessor>ZodX_ТестовыйРезолвер</DataProcessor>
