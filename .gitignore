@@ -1,26 +1,43 @@
-# Служебные файлы 1С
+# Бинарные файлы и выгрузки 1С
 *.cf
-*.cfu
 *.cfe
 *.epf
 *.erf
 *.dt
-*.cd
-*.mdo
-
-# Кэш конфигуратора
+*.1cd
 *.cfl
-*.cflx
+*.lgf
+*.lgp
 
-# Временные файлы
-~*
+# Служебные файлы выгрузки в XML (Конфигуратор)
+ConfigDumpInfo.xml
+versions.xml
 *.tmp
-*.bak
-*.swp
+
+# Временные и служебные каталоги 1С
+1Cv8.cdn
+1Cv8.cfl
+*.log
+*.pfl
+*.v8i
+
+# Настройки и метаданные 1C:Enterprise Development Tools (EDT) и Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+*.launch
+build/
+bin/
+
+# Настройки Vanessa Automation / дымовых тестов / сборки (OneScript, gitsync)
+out/
+reports/
+*.ospx
+gitsync.log
+
+# Операционные системы и IDE
 .DS_Store
 Thumbs.db
-
-# Каталоги сборки
-/build/
-/dist/
-/out/
+.vscode/
+.idea/
