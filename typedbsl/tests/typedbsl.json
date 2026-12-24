@@ -2,8 +2,10 @@
     "version": 1,
     "name": "zod-1c-tests",
     "modules": [
+        { "file": "ZodРегексы.tbsl", "name": "ZodРегексы", "kind": "server-common" },
         { "file": "../src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
-        { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" }
+        { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" },
+        { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
