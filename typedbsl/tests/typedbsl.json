@@ -2,7 +2,7 @@
     "version": 1,
     "name": "zod-1c-tests",
     "modules": [
-        { "file": "../src/Zod.tbsl", "name": "Zod", "kind": "server-common" },
+        { "file": "../src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
         { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
