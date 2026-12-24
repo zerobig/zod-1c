@@ -1,6 +1,7 @@
 {
     "version": 1,
     "name": "zod-1c",
+    "metadata": "../src/",
     "modules": [
         { "file": "src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
         { "file": "src/Zod_Схема.tbsl", "name": "Zod_Схема", "kind": "object-module", "config-path": "DataProcessor.Zod_Схема" },
