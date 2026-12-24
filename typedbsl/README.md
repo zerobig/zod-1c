@@ -15,7 +15,7 @@
 | `tests/typedbsl.json` | проект прогона: `../src/Zod.tbsl` + наборы `Тесты<…>` |
 | `tests/ТестыЯдро.tbsl` | 10 кейсов M1 (Records, union, пути ошибок) |
 | `tests/launcher.os` | общий лаунчер OneScript (копия `TypedBSL/tools/onescript/smoke.os`) |
-| `docs/architecture.md` | зафиксированные решения по слоям и границе с обычным 1С |
+| `docs/architecture.md` | решения по слоям и границе с обычным 1С, план этапов M1–M5 |
 
 ## Сборка и прогон
 
