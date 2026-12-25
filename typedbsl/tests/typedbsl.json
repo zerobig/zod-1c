@@ -5,7 +5,14 @@
         { "file": "ZodРегексы.tbsl", "name": "ZodРегексы", "kind": "server-common" },
         { "file": "../src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
         { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" },
-        { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" }
+        { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" },
+        { "file": "ТестыОбъект.tbsl", "name": "ТестыОбъект", "kind": "server-common" },
+        { "file": "ТестыДопускаетNull.tbsl", "name": "ТестыДопускаетNull", "kind": "server-common" },
+        { "file": "ТестыПоУмолчаниюПоймать.tbsl", "name": "ТестыПоУмолчаниюПоймать", "kind": "server-common" },
+        { "file": "ТестыПроверка.tbsl", "name": "ТестыПроверка", "kind": "server-common" },
+        { "file": "ТестыЧисло.tbsl", "name": "ТестыЧисло", "kind": "server-common" },
+        { "file": "ТестыБулево.tbsl", "name": "ТестыБулево", "kind": "server-common" },
+        { "file": "ТестыДата.tbsl", "name": "ТестыДата", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
