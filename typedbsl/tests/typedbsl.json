@@ -26,7 +26,8 @@
         { "file": "ТестыМета.tbsl", "name": "ТестыМета", "kind": "server-common" },
         { "file": "ТестыТипы.tbsl", "name": "ТестыТипы", "kind": "server-common" },
         { "file": "ТестыПутиОшибок.tbsl", "name": "ТестыПутиОшибок", "kind": "server-common" },
-        { "file": "ТестыПроверкаСКонтекстом.tbsl", "name": "ТестыПроверкаСКонтекстом", "kind": "server-common" }
+        { "file": "ТестыПроверкаСКонтекстом.tbsl", "name": "ТестыПроверкаСКонтекстом", "kind": "server-common" },
+        { "file": "ТестыПреобразовать.tbsl", "name": "ТестыПреобразовать", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
