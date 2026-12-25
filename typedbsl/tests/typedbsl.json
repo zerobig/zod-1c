@@ -12,7 +12,8 @@
         { "file": "ТестыПроверка.tbsl", "name": "ТестыПроверка", "kind": "server-common" },
         { "file": "ТестыЧисло.tbsl", "name": "ТестыЧисло", "kind": "server-common" },
         { "file": "ТестыБулево.tbsl", "name": "ТестыБулево", "kind": "server-common" },
-        { "file": "ТестыДата.tbsl", "name": "ТестыДата", "kind": "server-common" }
+        { "file": "ТестыДата.tbsl", "name": "ТестыДата", "kind": "server-common" },
+        { "file": "ТестыМассив.tbsl", "name": "ТестыМассив", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
