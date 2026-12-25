@@ -4,6 +4,7 @@
     "modules": [
         { "file": "ZodРегексы.tbsl", "name": "ZodРегексы", "kind": "server-common" },
         { "file": "../src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
+        { "file": "../src/ZodТипы.tbsl", "name": "ZodТипы", "kind": "server-common" },
         { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" },
         { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" },
         { "file": "ТестыОбъект.tbsl", "name": "ТестыОбъект", "kind": "server-common" },
@@ -22,7 +23,8 @@
         { "file": "ТестыКомпозиция.tbsl", "name": "ТестыКомпозиция", "kind": "server-common" },
         { "file": "ТестыМанипуляцииПолями.tbsl", "name": "ТестыМанипуляцииПолями", "kind": "server-common" },
         { "file": "ТестыОстановкаНаПервойОшибке.tbsl", "name": "ТестыОстановкаНаПервойОшибке", "kind": "server-common" },
-        { "file": "ТестыМета.tbsl", "name": "ТестыМета", "kind": "server-common" }
+        { "file": "ТестыМета.tbsl", "name": "ТестыМета", "kind": "server-common" },
+        { "file": "ТестыТипы.tbsl", "name": "ТестыТипы", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
