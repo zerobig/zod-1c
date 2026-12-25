@@ -18,7 +18,11 @@
         { "file": "ТестыПеречисление.tbsl", "name": "ТестыПеречисление", "kind": "server-common" },
         { "file": "ТестыОбъединение.tbsl", "name": "ТестыОбъединение", "kind": "server-common" },
         { "file": "ТестыЛитерал.tbsl", "name": "ТестыЛитерал", "kind": "server-common" },
-        { "file": "ТестыДискриминированноеОбъединение.tbsl", "name": "ТестыДискриминированноеОбъединение", "kind": "server-common" }
+        { "file": "ТестыДискриминированноеОбъединение.tbsl", "name": "ТестыДискриминированноеОбъединение", "kind": "server-common" },
+        { "file": "ТестыКомпозиция.tbsl", "name": "ТестыКомпозиция", "kind": "server-common" },
+        { "file": "ТестыМанипуляцииПолями.tbsl", "name": "ТестыМанипуляцииПолями", "kind": "server-common" },
+        { "file": "ТестыОстановкаНаПервойОшибке.tbsl", "name": "ТестыОстановкаНаПервойОшибке", "kind": "server-common" },
+        { "file": "ТестыМета.tbsl", "name": "ТестыМета", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
