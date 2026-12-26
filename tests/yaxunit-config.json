@@ -1,0 +1,14 @@
+{
+    "filter": {
+        "extensions": ["zod_1c_tests"],
+        "modules": ["Zod_СтрокаТесты", "Zod_ПроверкаТесты"]
+    },
+    "reportFormat": "jUnit",
+    "reportPath": "report.xml",
+    "closeAfterTests": true,
+    "exitCode": "exit-code.txt",
+    "logging": {
+        "console": true,
+        "file": "log.txt"
+    }
+}

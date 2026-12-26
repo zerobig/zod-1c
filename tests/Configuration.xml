@@ -86,9 +86,11 @@
 			<CommonModule>Zod_СоздатьПустойТесты</CommonModule>
 			<CommonModule>Zod_СсылкаТесты</CommonModule>
 			<CommonModule>Zod_СтрокаТесты</CommonModule>
+			<CommonModule>Zod_ТестыПравила</CommonModule>
 			<CommonModule>Zod_УтилитыТесты</CommonModule>
 			<CommonModule>Zod_ЧислоТесты</CommonModule>
 			<CommonModule>ZodXТесты</CommonModule>
+			<CommonModule>__typedbsl_runtime_legacy_zod_1c_tests</CommonModule>
 			<Catalog>Zod_Справочник1</Catalog>
 			<Document>Zod_Документ1</Document>
 			<DataProcessor>Zod_Тест_Проверка</DataProcessor>

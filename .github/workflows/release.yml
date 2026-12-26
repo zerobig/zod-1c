@@ -28,6 +28,8 @@ env:
   V8_VERSION: 8.3.27.2130
   # Имя расширения = <Name> в src/Configuration.xml = --extension в ibcmd.
   EXT_NAME: zod_1c
+  # Релиз YaxUnit с .cfe расширения: assets «YAxUnit-<версия>.cfe».
+  YAXUNIT_VERSION: '25.12'
 
 jobs:
   build-cfe:
@@ -105,9 +107,121 @@ jobs:
           path: zod-1c_${{ steps.version.outputs.version }}.cfe
           if-no-files-found: error
 
-  # Прогон YaxUnit на собранном расширении (ibcmd infobase config load --extension +
-  # ibsrv + 1cv8c /C"RunUnitTests=...") появится, когда будет готов набор тестов
-  # в отдельном расширении tests/.
+  # YaxUnit на собранном расширении: ИБ с расширениями zod_1c (из релизного .cfe —
+  # проверяется ровно тот артефакт, что уходит в GitHub Release), zod_1c_tests
+  # (выгрузка tests/) и YAXUNIT, затем 1cv8c с RunUnitTests. Состав набора:
+  # tests/README.md. Пока набор переписывается под TypedBSL-API, фильтр
+  # `modules` в tests/yaxunit-config.json ограничивает прогон пилотными модулями;
+  # когда фильтр снимается, этот job добавляется в `needs` релиза.
+  yaxunit:
+    name: Тесты YaxUnit (платформа 1С)
+    needs: build-cfe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Скачать .cfe
+        uses: actions/download-artifact@v4
+        with:
+          name: cfe
+
+      - name: Установить платформу 1С:Предприятие
+        uses: 1CDevFlow/onec-setup-action@main
+        with:
+          type: onec
+          onec_version: ${{ env.V8_VERSION }}
+          cache: true
+        env:
+          ONEC_USERNAME: ${{ secrets.ONEC_USERNAME }}
+          ONEC_PASSWORD: ${{ secrets.ONEC_PASSWORD }}
+        timeout-minutes: 15
+
+      # Платформа читает conf.cfg как UTF-8 без BOM; шаг — после установки
+      # платформы (кэш onec-setup-action затирает каталог conf).
+      - name: Отключить защиту от опасных действий
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'C:\Program Files\1cv8\conf' | Out-Null
+          Set-Content -Path 'C:\Program Files\1cv8\conf\conf.cfg' -Value 'DisableUnsafeActionProtection=.*'
+
+      - name: Забрать YaxUnit (расширение)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSL -o YAxUnit.cfe \
+            "https://github.com/bia-technologies/yaxunit/releases/download/${YAXUNIT_VERSION}/YAxUnit-${YAXUNIT_VERSION}.cfe"
+          ls -la YAxUnit.cfe
+
+      # Открытый вопрос первого прогона: ibcmd может отказаться загружать
+      # расширения в ИБ без базовой конфигурации (заимствованный язык «Русский»,
+      # ExtendedConfigurationObject 0663bf5b-…) — см. tests/README.md.
+      - name: Создать информационную базу и загрузить расширения
+        shell: bash
+        run: |
+          set -euo pipefail
+          ibcmd infobase create --db-path=file-db
+
+          # zod-1c — из релизного .cfe
+          ibcmd infobase config load --db-path=file-db --extension="${EXT_NAME}" --force \
+            "zod-1c_${{ needs.build-cfe.outputs.version }}.cfe"
+          ibcmd infobase config apply --db-path=file-db --extension="${EXT_NAME}" --force
+          ibcmd infobase config extension update --db-path=file-db --name="${EXT_NAME}" \
+            --safe-mode=no --unsafe-action-protection=no
+
+          # zod_1c_tests — из выгрузки tests/ (XML), как src/ в build-cfe
+          ibcmd infobase config import --db-path=file-db --extension=zod_1c_tests tests/
+          ibcmd infobase config apply --db-path=file-db --extension=zod_1c_tests --force
+          ibcmd infobase config extension update --db-path=file-db --name=zod_1c_tests \
+            --safe-mode=no --unsafe-action-protection=no
+
+          # YAXUNIT — из .cfe релиза YaxUnit
+          ibcmd infobase config load --db-path=file-db --extension=YAXUNIT --force YAxUnit.cfe
+          ibcmd infobase config apply --db-path=file-db --extension=YAXUNIT --force
+          ibcmd infobase config extension update --db-path=file-db --name=YAXUNIT \
+            --safe-mode=no --unsafe-action-protection=no
+
+      - name: Запуск тестов (RunUnitTests)
+        shell: pwsh
+        run: |
+          Start-Process -FilePath ibsrv.exe -ArgumentList '--db-path=file-db' -WindowStyle Hidden
+          Start-Sleep -Seconds 5
+          $запуск = Start-Process -NoNewWindow -PassThru -Wait 1cv8c.exe -ArgumentList '/WS "http://localhost:8314" /C"RunUnitTests=tests/yaxunit-config.json" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log'
+          Write-Host "Код завершения 1cv8c: $($запуск.ExitCode)"
+          if (Test-Path exit-code.txt) { Write-Host "exit-code.txt: $(Get-Content exit-code.txt -Raw)" }
+
+      - name: Лог выполнения и лог платформы
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          if (Test-Path log.txt) { Get-Content log.txt -Encoding UTF8 }
+          if (Test-Path output.log) { Get-Content output.log -Encoding UTF8 }
+
+      - name: Отчёт о тестах YaxUnit
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: report.xml
+          check_name: Тесты YaxUnit (платформа 1С)
+          fail_on_failure: true
+
+      - name: Артефакты тестов YaxUnit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yaxunit-report
+          path: |
+            report.xml
+            log.txt
+            output.log
+            exit-code.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Остановить ibsrv
+        if: always()
+        shell: pwsh
+        run: Get-Process ibsrv -ErrorAction SilentlyContinue | Stop-Process -Force
 
   release:
     name: Публикация релиза

@@ -57,7 +57,7 @@
 | `tests/ТестыРезолверЗначений.tbsl` | 6 кейсов рецепта батч-резолвера (S1): правило на поле подставляет найденное, ненайденное остаётся как есть с ошибкой ядра и путём (`items[1].Товар`), кэш в замыкании без повторного вызова, один батч-вызов на документ с корневой схемы, вход не мутируется |
 | `tests/launcher.os` | общий лаунчер OneScript (копия `TypedBSL/tools/onescript/smoke.os`) |
 | `../src/` | каркас расширения `zod_1c`: метаданные + пустые тексты модулей (см. «Каркас расширения и релиз») |
-| `../tests/` | выгрузка расширения `zod_1c_tests`: тесты YaxUnit и фикстуры (переписываются под TypedBSL-API) |
+| `../tests/` | выгрузка расширения `zod_1c_tests`: тесты YaxUnit, фикстуры, `yaxunit-config.json`; шов «правило из обычного BSL» (`Zod_ТестыПравила` + `__typedbsl_runtime_legacy_zod_1c_tests`), состав и статус — `../tests/README.md` |
 | `../scripts/build-ext.ps1` | выгрузка расширения для 1С: каркас + скомпилированные модули (BOM), версия, проверки полноты |
 | `../scripts/changelog-section.ps1` | тело release notes из `CHANGELOG.md` по версии |
 | `../.github/workflows/ci.yml`, `release.yml` | CI (компиляция + `.tbsl`-кейсы) и релиз (`.cfe` + GitHub Release) |
@@ -93,7 +93,10 @@ dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
 Тесты YaxUnit (`Zod_*Тесты`, `Zod_Тест_Проверка*`) и фикстуры
 (`Zod_Справочник1`, `Zod_Документ1`) вынесены в отдельное расширение `../tests/`
 (`zod_1c_tests`), чтобы поставка оставалась чистой; их набор переписывается под
-TypedBSL-API.
+TypedBSL-API — состав, шов с обычным BSL и статус: `../tests/README.md`.
+Пилотными модулями (`Zod_СтрокаТесты`, `Zod_ПроверкаТесты`) занимается job
+`yaxunit` в `.github/workflows/release.yml`: ИБ с релизным `.cfe`, `tests/` и
+`YAXUNIT`, затем `1cv8c` с `RunUnitTests=tests/yaxunit-config.json`.
 
 ```powershell
 # выгрузка расширения: каркас + скомпилированные модули (BOM), версия, проверки полноты
