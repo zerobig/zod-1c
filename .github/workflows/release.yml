@@ -1,0 +1,141 @@
+name: Release
+
+# Тег — версия без префикса v (0.0.3, 0.1.0 … 0.4.0): так размечены прошлые релизы.
+# Ручной запуск создаёт тег сам (softprops/action-gh-release).
+on:
+  push:
+    tags:
+      - '[0-9]*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия релиза, например 0.5.0 (секция ## [<версия>] в CHANGELOG.md)'
+        required: true
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  TYPEDBSL_REPO: zerobig/TypedBSL
+  TYPEDBSL_REF: 4d592cf22bed31b231d123ca43ba390759ad548a
+  # Версия платформы для сборки .cfe: должна быть доступна в releases.1c.ru
+  # (её скачивает onec-setup-action по секретам ONEC_USERNAME / ONEC_PASSWORD).
+  V8_VERSION: 8.3.27.2130
+  # Имя расширения = <Name> в src/Configuration.xml = --extension в ibcmd.
+  EXT_NAME: zod_1c
+
+jobs:
+  build-cfe:
+    name: Сборка расширения (.cfe)
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версия релиза
+        id: version
+        run: echo "version=${{ github.event.inputs.version || github.ref_name }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Забрать TypedBSL (закреплённый коммит)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TYPEDBSL_REPO }}
+          ref: ${{ env.TYPEDBSL_REF }}
+          path: .typedbsl
+
+      - name: Собрать TypedBSL CLI
+        run: >
+          dotnet publish .typedbsl/src/TypedBsl.Cli/TypedBsl.Cli.csproj
+          -c Release -o .typedbsl-bin
+
+      - name: Компиляция библиотеки (--strict --lint)
+        run: >
+          dotnet .typedbsl-bin/TypedBsl.Cli.dll
+          --project typedbsl/typedbsl.json --strict --lint --out-dir build/out
+
+      - name: Сборка выгрузки расширения (версия, BOM, проверки полноты)
+        run: >
+          pwsh ./scripts/build-ext.ps1
+          -CompiledDir build/out
+          -Version "${{ steps.version.outputs.version }}"
+          -OutDir build/ext
+
+      - name: Установить платформу 1С:Предприятие
+        uses: 1CDevFlow/onec-setup-action@main
+        with:
+          type: onec
+          onec_version: ${{ env.V8_VERSION }}
+          cache: true
+        env:
+          ONEC_USERNAME: ${{ secrets.ONEC_USERNAME }}
+          ONEC_PASSWORD: ${{ secrets.ONEC_PASSWORD }}
+        timeout-minutes: 15
+
+      - name: "Собрать .cfe (ibcmd: пустая ИБ → импорт расширения → сохранение)"
+        run: |
+          set -euo pipefail
+          ibcmd infobase create --db-path=file-db
+          ibcmd infobase config import --db-path=file-db --extension="${EXT_NAME}" build/ext
+          ibcmd infobase config save --db-path=file-db --extension="${EXT_NAME}" \
+            "zod-1c_${{ steps.version.outputs.version }}.cfe"
+          ls -la ./*.cfe
+
+      - name: Выгрузка расширения (для отладки)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ext-dump-${{ steps.version.outputs.version }}
+          path: build/ext
+          retention-days: 7
+
+      - name: .cfe
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfe
+          path: zod-1c_${{ steps.version.outputs.version }}.cfe
+          if-no-files-found: error
+
+  # Прогон YaxUnit на собранном расширении (ibcmd infobase config load --extension +
+  # ibsrv + 1cv8c /C"RunUnitTests=...") появится, когда будет готов набор тестов
+  # в отдельном расширении tests/.
+
+  release:
+    name: Публикация релиза
+    needs: build-cfe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Скачать .cfe
+        uses: actions/download-artifact@v4
+        with:
+          name: cfe
+
+      - name: Release notes из CHANGELOG.md
+        run: >
+          pwsh ./scripts/changelog-section.ps1
+          -Version "${{ needs.build-cfe.outputs.version }}"
+          -OutFile build/release-notes.md
+
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build-cfe.outputs.version }}
+          name: zod-1c ${{ needs.build-cfe.outputs.version }}
+          body_path: build/release-notes.md
+          files: zod-1c_${{ needs.build-cfe.outputs.version }}.cfe
+          fail_on_unmatched_files: true
+          generate_release_notes: false
+          prerelease: false
+          make_latest: true
+          token: ${{ secrets.GITHUB_TOKEN }}

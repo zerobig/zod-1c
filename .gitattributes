@@ -5,6 +5,8 @@
 *.md   text eol=lf
 *.txt  text eol=lf
 *.json text eol=lf
+*.ps1  text eol=lf
+*.yml  text eol=lf
 
 # Бинарные файлы не трогаем
 *.cf   binary

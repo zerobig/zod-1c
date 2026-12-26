@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main, typedbsl]
+  pull_request:
+    branches: [main, typedbsl]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+
+env:
+  # TypedBSL закреплён коммитом: бета-релизы отстают от main, а находки
+  # (typedbsl/docs/typedbsl-findings.md) проверены на конкретной сборке.
+  # Обновляя пин, перепроверьте находки B-*/F-* из этого файла.
+  TYPEDBSL_REPO: zerobig/TypedBSL
+  TYPEDBSL_REF: 4d592cf22bed31b231d123ca43ba390759ad548a
+  ONESCRIPT_VERSION: 2.2.0
+
+jobs:
+  compile-and-test:
+    name: Компиляция и тесты .tbsl (OneScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Забрать TypedBSL (закреплённый коммит)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TYPEDBSL_REPO }}
+          ref: ${{ env.TYPEDBSL_REF }}
+          path: .typedbsl
+
+      - name: Собрать TypedBSL CLI
+        run: >
+          dotnet publish .typedbsl/src/TypedBsl.Cli/TypedBsl.Cli.csproj
+          -c Release -o .typedbsl-bin
+
+      - name: Установить OneScript
+        run: |
+          set -euo pipefail
+          curl -sSL -o onescript.zip \
+            "https://github.com/EvilBeaver/OneScript/releases/download/v${ONESCRIPT_VERSION}/OneScript-${ONESCRIPT_VERSION}-linux-x64.zip"
+          mkdir -p .onescript && unzip -q onescript.zip -d .onescript
+          OS_BIN="$(dirname "$(find .onescript -type f -name oscript | head -n 1)")"
+          echo "$PWD/$OS_BIN" >> "$GITHUB_PATH"
+          "$PWD/$OS_BIN/oscript" -version
+
+      - name: Компиляция библиотеки (--strict --lint)
+        run: >
+          dotnet .typedbsl-bin/TypedBsl.Cli.dll
+          --project typedbsl/typedbsl.json --strict --lint --out-dir build/out
+
+      - name: Сборка выгрузки расширения (каркас src/ + скомпилированные модули)
+        run: pwsh ./scripts/build-ext.ps1 -CompiledDir build/out -Version 0.0.0-ci -OutDir build/ext
+
+      - name: Тесты .tbsl (OneScript)
+        run: >
+          dotnet .typedbsl-bin/TypedBsl.Cli.dll test
+          --project typedbsl/tests/typedbsl.json --strict --lint --junit build/junit-tbsl.xml
+
+      - name: Отчёт о тестах .tbsl
+        if: always()
+        continue-on-error: true
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: build/junit-tbsl.xml
+          check_name: Тесты .tbsl (OneScript)
+          fail_on_failure: true
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-artifacts
+          path: |
+            build/junit-tbsl.xml
+            build/ext
+          if-no-files-found: warn
+          retention-days: 7
