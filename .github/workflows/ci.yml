@@ -53,6 +53,9 @@ jobs:
             "https://github.com/EvilBeaver/OneScript/releases/download/v${ONESCRIPT_VERSION}/OneScript-${ONESCRIPT_VERSION}-linux-x64.zip"
           mkdir -p .onescript && unzip -q onescript.zip -d .onescript
           OS_BIN="$(dirname "$(find .onescript -type f -name oscript | head -n 1)")"
+          # В архиве OneScript нет unix-битов исполнения (все файлы -rw-rw-r--),
+          # поэтому после распаковки бинарнику нужен +x, иначе exit 126.
+          chmod +x "$OS_BIN/oscript"
           echo "$PWD/$OS_BIN" >> "$GITHUB_PATH"
           "$PWD/$OS_BIN/oscript" -version
 
