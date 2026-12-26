@@ -36,6 +36,12 @@ jobs:
       - name: Проверка уникальности внутренних идентификаторов расширений
         run: pwsh ./scripts/check-extension-ids.ps1
 
+      # Платформа релизного конвейера (release.yml, V8_VERSION = 8.3.27.2130) не
+      # читает выгрузку формата 2.21: её пишет Конфигуратор 8.5 заодно со
+      # свойствами Configuration, которых в 8.3.27 нет.
+      - name: Проверка формата выгрузок расширений
+        run: pwsh ./scripts/check-dump-format.ps1
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
