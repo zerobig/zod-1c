@@ -5,6 +5,7 @@
         { "file": "ZodРегексы.tbsl", "name": "ZodРегексы", "kind": "server-common" },
         { "file": "../src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },
         { "file": "../src/ZodТипы.tbsl", "name": "ZodТипы", "kind": "server-common" },
+        { "file": "../src/ZodПриведение.tbsl", "name": "ZodПриведение", "kind": "server-common" },
         { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" },
         { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" },
         { "file": "ТестыОбъект.tbsl", "name": "ТестыОбъект", "kind": "server-common" },
@@ -28,7 +29,8 @@
         { "file": "ТестыПутиОшибок.tbsl", "name": "ТестыПутиОшибок", "kind": "server-common" },
         { "file": "ТестыПроверкаСКонтекстом.tbsl", "name": "ТестыПроверкаСКонтекстом", "kind": "server-common" },
         { "file": "ТестыПреобразовать.tbsl", "name": "ТестыПреобразовать", "kind": "server-common" },
-        { "file": "ТестыЛокализация.tbsl", "name": "ТестыЛокализация", "kind": "server-common" }
+        { "file": "ТестыЛокализация.tbsl", "name": "ТестыЛокализация", "kind": "server-common" },
+        { "file": "ТестыПриведение.tbsl", "name": "ТестыПриведение", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }
