@@ -73,6 +73,13 @@ jobs:
       - name: Сборка выгрузки расширения (каркас src/ + скомпилированные модули)
         run: pwsh ./scripts/build-ext.ps1 -CompiledDir build/out -Version 0.0.0-ci -OutDir build/ext
 
+      # Общий модуль платформы может содержать только процедуры и функции:
+      # «Перем» вне процедуры/функции платформа не компилирует и роняет загрузку
+      # модуля («Данный модуль может содержать только определения процедур и
+      # функций»). Проверяются тесты, каркас src/ и сгенерированные модули.
+      - name: Проверка общих модулей на переменные модуля
+        run: pwsh ./scripts/check-common-module-vars.ps1
+
       - name: Тесты .tbsl (OneScript)
         run: >
           dotnet .typedbsl-bin/TypedBsl.Cli.dll test
