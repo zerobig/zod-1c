@@ -152,9 +152,11 @@ jobs:
             "https://github.com/bia-technologies/yaxunit/releases/download/${YAXUNIT_VERSION}/YAxUnit-${YAXUNIT_VERSION}.cfe"
           ls -la YAxUnit.cfe
 
-      # Открытый вопрос первого прогона: ibcmd может отказаться загружать
-      # расширения в ИБ без базовой конфигурации (заимствованный язык «Русский»,
-      # ExtendedConfigurationObject 0663bf5b-…) — см. tests/README.md.
+      # Заимствованный Язык.Русский грузится и в ИБ без базовой конфигурации
+      # (проверено на build-cfe), но собственный uuid объекта в каждом расширении
+      # должен быть свой: одинаковый даёт «Конфликт внутренних идентификаторов у
+      # объекта Язык.Русский» при импорте второго расширения — см. tests/README.md
+      # и scripts/check-extension-ids.ps1.
       - name: Создать информационную базу и загрузить расширения
         shell: bash
         run: |

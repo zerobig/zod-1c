@@ -30,6 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Выгрузки src/ и tests/ собраны без Конфигуратора: одинаковый uuid у
+      # заимствованного объекта в двух расширениях платформа отвергает
+      # («Конфликт внутренних идентификаторов у объекта …»).
+      - name: Проверка уникальности внутренних идентификаторов расширений
+        run: pwsh ./scripts/check-extension-ids.ps1
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
