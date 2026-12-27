@@ -162,43 +162,44 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ibcmd infobase create --db-path=file-db
-          # Пустая ИБ из ibcmd не содержит 1Cv8.1CD: без материализации
-          # 1cv8c падает с «Отсутствует файл базы данных» (с /WS — молча висит).
-          ibcmd infobase config apply --db-path=file-db --force || true
+          # Абсолютный путь обязателен: ibcmd.exe на Windows разрешает
+          # относительный --db-path не от cwd, и ИБ уезжает мимо репозитория
+          # (1cv8c потом не находит file-db/1Cv8.1CD).
+          DB="$PWD/file-db"
+          ibcmd infobase create --db-path="$DB"
 
           # zod-1c — из релизного .cfe
-          ibcmd infobase config load --db-path=file-db --extension="${EXT_NAME}" --force \
+          ibcmd infobase config load --db-path="$DB" --extension="${EXT_NAME}" --force \
             "zod-1c_${{ needs.build-cfe.outputs.version }}.cfe"
-          ibcmd infobase config apply --db-path=file-db --extension="${EXT_NAME}" --force
-          ibcmd infobase config extension update --db-path=file-db --name="${EXT_NAME}" \
+          ibcmd infobase config apply --db-path="$DB" --extension="${EXT_NAME}" --force
+          ibcmd infobase config extension update --db-path="$DB" --name="${EXT_NAME}" \
             --safe-mode=no --unsafe-action-protection=no
 
           # zod_1c_tests — из выгрузки tests/ (XML), как src/ в build-cfe
-          ibcmd infobase config import --db-path=file-db --extension=zod_1c_tests tests/
-          ibcmd infobase config apply --db-path=file-db --extension=zod_1c_tests --force
-          ibcmd infobase config extension update --db-path=file-db --name=zod_1c_tests \
+          ibcmd infobase config import --db-path="$DB" --extension=zod_1c_tests tests/
+          ibcmd infobase config apply --db-path="$DB" --extension=zod_1c_tests --force
+          ibcmd infobase config extension update --db-path="$DB" --name=zod_1c_tests \
             --safe-mode=no --unsafe-action-protection=no
 
           # YAXUNIT — из .cfe релиза YaxUnit
-          ibcmd infobase config load --db-path=file-db --extension=YAXUNIT --force YAxUnit.cfe
-          ibcmd infobase config apply --db-path=file-db --extension=YAXUNIT --force
-          ibcmd infobase config extension update --db-path=file-db --name=YAXUNIT \
+          ibcmd infobase config load --db-path="$DB" --extension=YAXUNIT --force YAxUnit.cfe
+          ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT --force
+          ibcmd infobase config extension update --db-path="$DB" --name=YAXUNIT \
             --safe-mode=no --unsafe-action-protection=no
 
-          # Диагностика: где ibcmd держит ИБ и есть ли в ней 1Cv8.1CD
-          ls -la . | head -30
-          find . -maxdepth 3 -name '1Cv8*' -print 2>/dev/null | head -20
+          ls -la "$DB" | head -20
 
-      # Файловая ИБ: автономный сервер (ibsrv) не нужен. Тонкий клиент без
-      # лицензии 1С на окне «Не обнаружена лицензия» висит молча, поэтому запуск
-      # с таймаутом и диагностикой: по таймауту печатаем лог платформы и окна
-      # процессов, иначе job висел бы до общего лимита.
+      # Файловая ИБ: автономный сервер (ibsrv) не нужен. Пути — абсолютные
+      # (ibcmd и 1cv8c по-разному разрешают относительные). Запуск с таймаутом:
+      # без него 1cv8c на ошибке подключения молча висит до лимита job.
       - name: Запуск тестов (RunUnitTests)
         shell: pwsh
         run: |
           Get-Content tests/yaxunit-config.json -Encoding UTF8 | Select-Object -First 8
-          $аргументы = '/F file-db /C"RunUnitTests=tests/yaxunit-config.json" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log'
+          $корень = (Get-Location).Path
+          $иб = Join-Path $корень 'file-db'
+          $настройки = Join-Path $корень 'tests\yaxunit-config.json'
+          $аргументы = "/F `"$иб`" /C`"RunUnitTests=$настройки`" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log"
           $запуск = Start-Process -NoNewWindow -PassThru 1cv8c.exe -ArgumentList $аргументы
           Write-Host "1cv8c запущен, PID $($запуск.Id)"
           if (-not $запуск.WaitForExit(480000)) {
