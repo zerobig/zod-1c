@@ -163,6 +163,10 @@ jobs:
         run: |
           set -euo pipefail
           ibcmd infobase create --db-path=file-db
+          # Пустая ИБ из ibcmd не содержит 1Cv8.1CD: без материализации
+          # 1cv8c падает с «Отсутствует файл базы данных» (с /WS — молча висит).
+          ibcmd infobase config apply --db-path=file-db --force
+          ls -la file-db | head -20
 
           # zod-1c — из релизного .cfe
           ibcmd infobase config load --db-path=file-db --extension="${EXT_NAME}" --force \
@@ -204,6 +208,12 @@ jobs:
           }
           Write-Host "Код завершения 1cv8c: $($запуск.ExitCode)"
           if (Test-Path exit-code.txt) { Write-Host "exit-code.txt: $(Get-Content exit-code.txt -Raw)" }
+          # Зелёный job без отчёта — ложный гейт: 1cv8c умеет возвращать код 1,
+          # не создав ни report.xml, ни log.txt.
+          if ($запуск.ExitCode -ne 0) { throw "1cv8c вернул код $($запуск.ExitCode)" }
+          if (-not (Test-Path report.xml)) { throw 'YaxUnit не сформировал report.xml — прогон не состоялся' }
+          $итог = ([xml](Get-Content report.xml -Raw -Encoding UTF8)).testsuites
+          Write-Host "YaxUnit: тестов $($итог.tests), падений $($итог.failures), ошибок $($итог.errors)"
 
       - name: Лог выполнения и лог платформы
         if: always()
