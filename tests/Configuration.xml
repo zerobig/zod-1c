@@ -65,10 +65,12 @@
 			<CommonModule>Zod_JSONPointerТесты</CommonModule>
 			<CommonModule>Zod_БулевоТесты</CommonModule>
 			<CommonModule>Zod_ДатаТесты</CommonModule>
+			<CommonModule>Zod_ДиспетчерТесты</CommonModule>
 			<CommonModule>Zod_ДопускаетNullТесты</CommonModule>
 			<CommonModule>Zod_ЗаписьТесты</CommonModule>
 			<CommonModule>Zod_КомпозицияТесты</CommonModule>
 			<CommonModule>Zod_ЛитералИДискриминированноеОбъединениеТесты</CommonModule>
+			<CommonModule>Zod_ЛокализацияТесты</CommonModule>
 			<CommonModule>Zod_МанипуляцииПолямиТесты</CommonModule>
 			<CommonModule>Zod_МассивТесты</CommonModule>
 			<CommonModule>Zod_ОбъединениеТесты</CommonModule>
@@ -77,8 +79,14 @@
 			<CommonModule>Zod_ПеречислениеТесты</CommonModule>
 			<CommonModule>Zod_ПоУмолчанию_ПойматьТесты</CommonModule>
 			<CommonModule>Zod_ПроверкаТесты</CommonModule>
+			<CommonModule>Zod_ПроверкаСКонтекстомТесты</CommonModule>
+			<CommonModule>Zod_ПсевдонимыТесты</CommonModule>
+			<CommonModule>Zod_РезолверЗначенийТесты</CommonModule>
+			<CommonModule>Zod_ПриведениеТесты</CommonModule>
+			<CommonModule>Zod_ПреобразоватьТесты</CommonModule>
 			<CommonModule>Zod_СоздатьПустойТесты</CommonModule>
 			<CommonModule>Zod_СтрокаТесты</CommonModule>
+			<CommonModule>Zod_СхемаТесты</CommonModule>
 			<CommonModule>Zod_ТестыПравила</CommonModule>
 			<CommonModule>Zod_УтилитыТесты</CommonModule>
 			<CommonModule>Zod_ЧислоТесты</CommonModule>

@@ -111,8 +111,8 @@ jobs:
   # проверяется ровно тот артефакт, что уходит в GitHub Release), zod_1c_tests
   # (выгрузка tests/) и YAXUNIT, затем 1cv8c с RunUnitTests. Состав набора:
   # tests/README.md. Пока набор переписывается под TypedBSL-API, фильтр
-  # `modules` в tests/yaxunit-config.json ограничивает прогон 19 модулями
-  # (265 тестов); когда фильтр снимается, этот job добавляется в `needs` релиза.
+  # `modules` в tests/yaxunit-config.json ограничивает прогон 27 модулями
+  # (386 тестов); когда фильтр снимается, этот job добавляется в `needs` релиза.
   yaxunit:
     name: Тесты YaxUnit (платформа 1С)
     needs: build-cfe
