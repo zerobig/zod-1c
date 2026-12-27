@@ -89,12 +89,12 @@ dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
 
 Тесты YaxUnit (`Zod_*Тесты`, `Zod_Тест_Проверка*`) и фикстуры
 (`Zod_Справочник1`, `Zod_Документ1`) вынесены в отдельное расширение `../tests/`
-(`zod_1c_tests`), чтобы поставка оставалась чистой; их набор переписывается под
+(`zod_1c_tests`), чтобы поставка оставалась чистой; набор переписан под
 TypedBSL-API — состав, шов с обычным BSL и статус: `../tests/README.md`.
-Прогоном YaxUnit (фильтр `modules` в `tests/yaxunit-config.json` — 27 модулей,
-386 тестов) занимается job `yaxunit` в `.github/workflows/release.yml`: ИБ с
-релизным `.cfe`, `tests/` и `YAXUNIT`, затем `1cv8c` с
-`RunUnitTests=tests/yaxunit-config.json`.
+Прогоном YaxUnit (фильтр `modules` в `tests/yaxunit-config.json` — все 27
+модулей, 386 тестов) занимается job `yaxunit` в `.github/workflows/release.yml`:
+ИБ с релизным `.cfe`, `tests/` и `YAXUNIT`, затем `1cv8c` с
+`RunUnitTests=tests/yaxunit-config.json`; job входит в `needs` релиза.
 
 ```powershell
 # выгрузка расширения: каркас + скомпилированные модули (BOM), версия, проверки полноты

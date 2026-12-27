@@ -110,9 +110,9 @@ jobs:
   # YaxUnit на собранном расширении: ИБ с расширениями zod_1c (из релизного .cfe —
   # проверяется ровно тот артефакт, что уходит в GitHub Release), zod_1c_tests
   # (выгрузка tests/) и YAXUNIT, затем 1cv8c с RunUnitTests. Состав набора:
-  # tests/README.md. Пока набор переписывается под TypedBSL-API, фильтр
-  # `modules` в tests/yaxunit-config.json ограничивает прогон 27 модулями
-  # (386 тестов); когда фильтр снимается, этот job добавляется в `needs` релиза.
+  # tests/README.md. Фильтр `modules` в tests/yaxunit-config.json перечисляет все
+  # 27 тестовых модулей (386 тестов) — набор полный, поэтому job входит в `needs`
+  # релиза: публикация не начинается, пока тесты на платформе не зелёные.
   yaxunit:
     name: Тесты YaxUnit (платформа 1С)
     needs: build-cfe
@@ -227,7 +227,7 @@ jobs:
 
   release:
     name: Публикация релиза
-    needs: build-cfe
+    needs: [build-cfe, yaxunit]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

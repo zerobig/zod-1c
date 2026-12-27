@@ -67,12 +67,13 @@ TypedBSL-версии zod-1c. В поставку не входит: `.cfe` ре
 текущего каталога.
 
 В CI это job `yaxunit` в `.github/workflows/release.yml`: ИБ и расширения через
-`ibcmd`, затем `ibsrv` + `1cv8c`, отчёт — `mikepenz/action-junit-report`.
+`ibcmd`, затем `ibsrv` + `1cv8c`, отчёт — `mikepenz/action-junit-report`. Job
+входит в `needs` релиза: публикация начинается только после зелёного прогона.
 
-## Статус переписывания под TypedBSL-API
+## Модули набора
 
-Переписаны под TypedBSL-API и входят в прогон (фильтр `modules` в
-`yaxunit-config.json`) — 27 модулей, 386 тестов:
+Все тестовые модули расширения переписаны под TypedBSL-API и перечислены в
+фильтре `modules` (`yaxunit-config.json`) — 27 модулей, 386 тестов:
 
 | Модуль | Что покрывает |
 |---|---|
