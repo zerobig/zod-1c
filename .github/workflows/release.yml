@@ -117,6 +117,7 @@ jobs:
     name: Тесты YaxUnit (платформа 1С)
     needs: build-cfe
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -182,12 +183,25 @@ jobs:
           ibcmd infobase config extension update --db-path=file-db --name=YAXUNIT \
             --safe-mode=no --unsafe-action-protection=no
 
+      # Файловая ИБ: автономный сервер (ibsrv) не нужен. Тонкий клиент без
+      # лицензии 1С на окне «Не обнаружена лицензия» висит молча, поэтому запуск
+      # с таймаутом и диагностикой: по таймауту печатаем лог платформы и окна
+      # процессов, иначе job висел бы до общего лимита.
       - name: Запуск тестов (RunUnitTests)
         shell: pwsh
         run: |
-          Start-Process -FilePath ibsrv.exe -ArgumentList '--db-path=file-db' -WindowStyle Hidden
-          Start-Sleep -Seconds 5
-          $запуск = Start-Process -NoNewWindow -PassThru -Wait 1cv8c.exe -ArgumentList '/WS "http://localhost:8314" /C"RunUnitTests=tests/yaxunit-config.json" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log'
+          Get-Content tests/yaxunit-config.json -Encoding UTF8 | Select-Object -First 8
+          $аргументы = '/F file-db /C"RunUnitTests=tests/yaxunit-config.json" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log'
+          $запуск = Start-Process -NoNewWindow -PassThru 1cv8c.exe -ArgumentList $аргументы
+          Write-Host "1cv8c запущен, PID $($запуск.Id)"
+          if (-not $запуск.WaitForExit(480000)) {
+            Write-Host 'Таймаут 8 минут: 1cv8c не завершился — показываю окна процессов и лог платформы'
+            Get-Process 1cv8*, ibsr* -ErrorAction SilentlyContinue |
+              Select-Object Name, Id, MainWindowTitle | Format-Table -AutoSize | Out-String | Write-Host
+            if (Test-Path output.log) { Get-Content output.log -Encoding UTF8 -Tail 50 }
+            $запуск.Kill()
+            throw 'RunUnitTests: 1cv8c не завершился за 8 минут'
+          }
           Write-Host "Код завершения 1cv8c: $($запуск.ExitCode)"
           if (Test-Path exit-code.txt) { Write-Host "exit-code.txt: $(Get-Content exit-code.txt -Raw)" }
 
@@ -219,11 +233,6 @@ jobs:
             exit-code.txt
           if-no-files-found: warn
           retention-days: 7
-
-      - name: Остановить ibsrv
-        if: always()
-        shell: pwsh
-        run: Get-Process ibsrv -ErrorAction SilentlyContinue | Stop-Process -Force
 
   release:
     name: Публикация релиза
