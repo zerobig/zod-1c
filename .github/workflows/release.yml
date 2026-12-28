@@ -192,6 +192,20 @@ jobs:
           ibcmd infobase config extension update --db-path="$DB" --name=YAXUNIT --safe-mode=no
           ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT
 
+      # ibcmd применяет конфигурацию к БД, но цифровая подпись конфигурации в
+      # ИБ остаётся неверной: 1cv8c завершается кодом 1 с «Цифровая подпись
+      # конфигурации неверна» ещё до старта YaxUnit. Обновление конфигурации БД
+      # Конфигуратором подпись пересчитывает.
+      - name: Пересчитать подпись конфигурации (Конфигуратор /UpdateDBCfg)
+        shell: pwsh
+        run: |
+          $иб = Join-Path (Get-Location).Path 'file-db'
+          $лог = Join-Path (Get-Location).Path 'update-db.log'
+          $p = Start-Process -NoNewWindow -PassThru -Wait 1cv8.exe `
+            -ArgumentList "/F `"$иб`" /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out `"$лог`""
+          Write-Host "1cv8.exe /UpdateDBCfg: код $($p.ExitCode)"
+          if (Test-Path $лог) { Get-Content $лог -Encoding UTF8 -Raw }
+
       # Файловая ИБ: автономный сервер (ibsrv) не нужен. Пути — абсолютные
       # (ibcmd и 1cv8c по-разному разрешают относительные). Запуск с таймаутом:
       # без него 1cv8c на ошибке подключения молча висит до лимита job.
