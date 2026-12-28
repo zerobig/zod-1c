@@ -1,10 +1,12 @@
 name: CI
 
+# Только main: ветка-зеркало typedbsl (M1-M5) полностью влита в main и удалена —
+# её поддержка давала по два одинаковых прогона на один коммит.
 on:
   push:
-    branches: [main, typedbsl]
+    branches: [main]
   pull_request:
-    branches: [main, typedbsl]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
