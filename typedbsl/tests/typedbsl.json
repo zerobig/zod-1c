@@ -33,7 +33,8 @@
         { "file": "ТестыЛокализация.tbsl", "name": "ТестыЛокализация", "kind": "server-common" },
         { "file": "ТестыПриведение.tbsl", "name": "ТестыПриведение", "kind": "server-common" },
         { "file": "ТестыПсевдонимы.tbsl", "name": "ТестыПсевдонимы", "kind": "server-common" },
-        { "file": "ТестыРезолверЗначений.tbsl", "name": "ТестыРезолверЗначений", "kind": "server-common" }
+        { "file": "ТестыРезолверЗначений.tbsl", "name": "ТестыРезолверЗначений", "kind": "server-common" },
+        { "file": "ТестыЭкземпляр.tbsl", "name": "ТестыЭкземпляр", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }

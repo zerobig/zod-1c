@@ -88,6 +88,7 @@
 			<CommonModule>Zod_ТестыПравила</CommonModule>
 			<CommonModule>Zod_УтилитыТесты</CommonModule>
 			<CommonModule>Zod_ЧислоТесты</CommonModule>
+			<CommonModule>Zod_ЭкземплярТесты</CommonModule>
 			<CommonModule>__typedbsl_runtime_legacy_zod_1c_tests</CommonModule>
 		</ChildObjects>
 	</Configuration>
