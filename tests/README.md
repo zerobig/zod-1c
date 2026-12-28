@@ -219,8 +219,9 @@ TypedBSL-версии zod-1c. В поставку не входит: `.cfe` ре
   исходники `.tbsl` (`typedbsl/src`, `typedbsl/tests`) — состояние вроде общего
   массива для проверки копирования объявляется в самом кейсе и захватывается
   лямбдой, а не переменной модуля (`ТестыПоУмолчаниюПоймать`).
-- **`ConfigDumpInfo.xml`** в выгрузках `src/` и `tests/` не хранится (в
-  `.gitignore`): `ibcmd infobase config import` может его требовать.
+- **`ConfigDumpInfo.xml`** в выгрузках `src/`, `tests/` и `ci/base-config` не
+  хранится (в `.gitignore`): проверено, что `ibcmd infobase config import` и
+  загрузка через Конфигуратор проходят без него (job `yaxunit`).
 - **Формат выгрузок — 2.20 под платформу 8.3.27.** Платформа релизного
   конвейера (`V8_VERSION: 8.3.27.2130` в `.github/workflows/release.yml`)
   отвергает выгрузку формата 2.21 («Неизвестная версия формата 2.21
@@ -228,8 +229,9 @@ TypedBSL-версии zod-1c. В поставку не входит: `.cfe` ре
   `Configuration` свойства `<Caption/>` и `<ShortCaption/>` («Неверное свойство
   объекта метаданных. Свойство Caption не входит в состав объекта метаданных
   Configuration») и значение `InterfaceCompatibilityMode` =
-  `Version8_5EnableTaxi`. Поэтому в `src/` и `tests/` все `*.xml` приведены к
-  `version="2.20"`, свойства 8.5 и `Version8_5EnableTaxi` убраны (в
+  `Version8_5EnableTaxi`. Поэтому в `src/`, `tests/` и `ci/base-config` все
+  `*.xml` приведены к `version="2.20"`, свойства 8.5 и `Version8_5EnableTaxi`
+  убраны (в
   `tests/Configuration.xml` вернулось `TaxiEnableVersion8_2`). Регрессию ловит
   `scripts/check-dump-format.ps1` (шаг CI). Проверено загрузкой на 8.3.27.2130:
   `1cv8.exe DESIGNER /F<ИБ> /LoadConfigFromFiles <выгрузка> -Extension <имя>`
