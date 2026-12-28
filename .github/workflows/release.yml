@@ -171,15 +171,15 @@ jobs:
           # zod-1c — из релизного .cfe
           ibcmd infobase config load --db-path="$DB" --extension="${EXT_NAME}" --force \
             "zod-1c_${{ needs.build-cfe.outputs.version }}.cfe"
-          ibcmd infobase config apply --db-path="$DB" --extension="${EXT_NAME}" --force
+          ibcmd infobase config apply --db-path="$DB" --extension="${EXT_NAME}"
 
           # zod_1c_tests — из выгрузки tests/ (XML), как src/ в build-cfe
           ibcmd infobase config import --db-path="$DB" --extension=zod_1c_tests tests/
-          ibcmd infobase config apply --db-path="$DB" --extension=zod_1c_tests --force
+          ibcmd infobase config apply --db-path="$DB" --extension=zod_1c_tests
 
           # YAXUNIT — из .cfe релиза YaxUnit
           ibcmd infobase config load --db-path="$DB" --extension=YAXUNIT --force YAxUnit.cfe
-          ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT --force
+          ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT
 
           ls -la "$DB" | head -20
 
