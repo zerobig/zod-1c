@@ -202,7 +202,7 @@ jobs:
           $иб = Join-Path (Get-Location).Path 'file-db'
           $лог = Join-Path (Get-Location).Path 'update-db.log'
           $p = Start-Process -NoNewWindow -PassThru -Wait 1cv8.exe `
-            -ArgumentList "/F `"$иб`" /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out `"$лог`""
+            -ArgumentList "DESIGNER /F `"$иб`" /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out `"$лог`""
           Write-Host "1cv8.exe /UpdateDBCfg: код $($p.ExitCode)"
           if (Test-Path $лог) { Get-Content $лог -Encoding UTF8 -Raw }
 
