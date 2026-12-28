@@ -1,6 +1,6 @@
 # `ci/base-config` — минимальная базовая конфигурация для YaxUnit в CI
 
-Расширению `zod_1c` нужен заимствованный `Язык.Русский`: в его выгрузке
+Расширение `zod_1c` заимствует `Язык.Русский`: в его выгрузке
 (`src/Languages/Русский.xml`) объект помечен `ObjectBelonging = Adopted` с
 `ExtendedConfigurationObject = 0663bf5b-bcba-4a40-a862-a0b3baa2d884`, а у
 конфигурации заданы `ОсновнойЯзык = Language.Русский` и
@@ -9,13 +9,31 @@
 К пустой ИБ (`ibcmd infobase create`) такое расширение применяется только с
 `--force`: `ibcmd infobase config apply --extension=zod_1c` без него падает на
 «Object not found: Language.Русский» и «Value of DefaultLanguage property …
-does not match the value in the extended configuration». Применение с `--force`
-оставляет конфигурацию БД с неверной цифровой подписью, и `1cv8c` завершается
-кодом 1 с сообщением «Цифровая подпись конфигурации неверна» — прогон YaxUnit
-не начинается.
+does not match the value in the extended configuration». Поэтому job `yaxunit`
+(.github/workflows/release.yml) сначала загружает в ИБ эту базовую
+конфигурацию — тогда `Language.Русский` существует по-настоящему и заимствование
+совпадает по `uuid`.
 
-Поэтому job `yaxunit` (.github/workflows/release.yml) сначала загружает в ИБ
-эту базовую конфигурацию, а затем применяет расширения штатно, без `--force`.
+## Как запускается прогон
+
+Схема повторяет CI самого YaxUnit (`bia-technologies/yaxunit`,
+`.github/workflows/step-run-tests.yml` и `1CDevFlow/workflows/actions/load-extension`):
+
+1. `ibcmd infobase create --db-path=<абсолютный путь>` (абсолютный — потому что
+   `ibcmd.exe` на Windows разрешает относительный `--db-path` не от cwd);
+2. импорт `ci/base-config` и `ibcmd infobase config apply --force`;
+3. для каждого расширения — `config load/import` → `config apply --force` →
+   `config extension update --safe-mode=no --unsafe-action-protection=no`;
+4. `ibsrv --db-path=file-db` + `1cv8c /WS "http://localhost:8314" /C"RunUnitTests=…"`.
+
+Безопасный режим снимается обязательно: в нём ЮТ не читает `yaxunit-config.json`
+(«Расширение подключено в безопасном режиме»).
+
+Запуск **не** в файловом режиме: `1cv8c /F file-db` на ИБ, собранной `ibcmd`,
+завершается кодом 1 с «Цифровая подпись конфигурации неверна» ещё до старта ЮТ —
+и с базовой конфигурацией, и без неё, и с `--force`, и без. Пересчитать подпись
+Конфигуратором (`1cv8.exe DESIGNER /UpdateDBCfg`) на раннере нельзя: лицензии 1С
+там нет («License not found»). Через `ibsrv` + `/WS` прогон идёт.
 
 ## Что внутри
 
@@ -31,6 +49,11 @@ does not match the value in the extended configuration». Применение �
 проверено, что импорт и загрузка выгрузки без него проходят.
 
 ## Проверено
+
+В CI (job `yaxunit` в `.github/workflows/release.yml`, run 52202035604):
+`ibcmd` собрал ИБ из `ci/base-config`, применил три расширения, `ibsrv` +
+`1cv8c /WS` прогнали набор — 30 наборов, 380 тестов, 0 падений, 0 ошибок,
+`exit-code.txt` = 0.
 
 Локально, платформа 8.3.27.2130, ИБ создана `CREATEINFOBASE`, далее
 `1cv8.exe DESIGNER /F … /LoadConfigFromFiles … /UpdateDBCfg`:

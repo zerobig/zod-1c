@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 # Тег — версия без префикса v (0.0.3, 0.1.0 … 0.4.0): так размечены прошлые релизы.
 # Ручной запуск создаёт тег сам (softprops/action-gh-release).
@@ -19,6 +19,8 @@ concurrency:
 
 permissions:
   contents: write
+  # JUnit-отчёт mikepenz/action-junit-report создаёт check run
+  checks: write
 
 env:
   TYPEDBSL_REPO: zerobig/TypedBSL
@@ -153,12 +155,11 @@ jobs:
             "https://github.com/bia-technologies/yaxunit/releases/download/${YAXUNIT_VERSION}/YAxUnit-${YAXUNIT_VERSION}.cfe"
           ls -la YAxUnit.cfe
 
-      # ИБ собирается из минимальной базовой конфигурации (ci/base-config):
-      # расширение zod_1c заимствует Язык.Русский, а без базовой конфигурации
-      # ibcmd применяет его только с --force — и тогда 1cv8c падает на
-      # «Цифровая подпись конфигурации неверна». С базой расширения
-      # применяются штатно: Language.Русский с uuid 0663bf5b-… и совпадающие
-      # ОсновнойЯзык / РежимСовместимостиИнтерфейса.
+      # ИБ собирается из минимальной базовой конфигурации ci/base-config (пустая
+      # конфигурация с Язык.Русский, uuid 0663bf5b-…, как в src/): расширение
+      # zod_1c заимствует этот язык. Порядок операций — как в CI самого YaxUnit
+      # (1CDevFlow/workflows/actions/load-extension): load/import → apply --force
+      # → extension update --safe-mode=no --unsafe-action-protection=no.
       - name: Создать информационную базу и загрузить расширения
         shell: bash
         run: |
@@ -239,8 +240,19 @@ jobs:
           # не создав ни report.xml, ни log.txt.
           if ($запуск.ExitCode -ne 0) { throw "1cv8c вернул код $($запуск.ExitCode)" }
           if (-not (Test-Path report.xml)) { throw 'YaxUnit не сформировал report.xml — прогон не состоялся' }
-          $итог = ([xml](Get-Content report.xml -Raw -Encoding UTF8)).testsuites
-          Write-Host "YaxUnit: тестов $($итог.tests), падений $($итог.failures), ошибок $($итог.errors)"
+          # Итоги — по наборам: атрибуты tests/failures/errors есть у <testsuite>,
+          # а не у корневого <testsuites>.
+          $наборы = ([xml](Get-Content report.xml -Raw -Encoding UTF8)).testsuites.testsuite
+          $тестов = 0; $падений = 0; $ошибок = 0
+          foreach ($набор in $наборы) {
+            $тестов += [int]$набор.tests
+            $падений += [int]$набор.failures
+            $ошибок += [int]$набор.errors
+          }
+          Write-Host "YaxUnit: наборов $($наборы.Count), тестов $тестов, падений $падений, ошибок $ошибок"
+          if ($падений -gt 0 -or $ошибок -gt 0) {
+            throw "YaxUnit: падений $падений, ошибок $ошибок"
+          }
 
       - name: Остановить ibsrv
         if: always()
