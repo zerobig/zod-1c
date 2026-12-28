@@ -177,46 +177,52 @@ jobs:
           # zod-1c — из релизного .cfe
           ibcmd infobase config load --db-path="$DB" --extension="${EXT_NAME}" --force \
             "zod-1c_${{ needs.build-cfe.outputs.version }}.cfe"
-          ibcmd infobase config extension update --db-path="$DB" --name="${EXT_NAME}" --safe-mode=no
-          ibcmd infobase config apply --db-path="$DB" --extension="${EXT_NAME}"
+          ibcmd infobase config apply --db-path="$DB" --extension="${EXT_NAME}" --force
+          ibcmd infobase config extension update --db-path="$DB" --name="${EXT_NAME}" \
+            --safe-mode=no --unsafe-action-protection=no
 
           # zod_1c_tests — из выгрузки tests/ (XML), как src/ в build-cfe
           ibcmd infobase config import --db-path="$DB" --extension=zod_1c_tests tests/
-          ibcmd infobase config extension update --db-path="$DB" --name=zod_1c_tests --safe-mode=no
-          ibcmd infobase config apply --db-path="$DB" --extension=zod_1c_tests
+          ibcmd infobase config apply --db-path="$DB" --extension=zod_1c_tests --force
+          ibcmd infobase config extension update --db-path="$DB" --name=zod_1c_tests \
+            --safe-mode=no --unsafe-action-protection=no
 
           # YAXUNIT — из .cfe релиза YaxUnit. Безопасный режим снимается
           # обязательно: в нём ЮТ не читает yaxunit-config.json
           # («Расширение подключено в безопасном режиме»).
           ibcmd infobase config load --db-path="$DB" --extension=YAXUNIT --force YAxUnit.cfe
-          ibcmd infobase config extension update --db-path="$DB" --name=YAXUNIT --safe-mode=no
-          ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT
+          ibcmd infobase config apply --db-path="$DB" --extension=YAXUNIT --force
+          ibcmd infobase config extension update --db-path="$DB" --name=YAXUNIT \
+            --safe-mode=no --unsafe-action-protection=no
 
-      # ibcmd применяет конфигурацию к БД, но цифровая подпись конфигурации в
-      # ИБ остаётся неверной: 1cv8c завершается кодом 1 с «Цифровая подпись
-      # конфигурации неверна» ещё до старта YaxUnit. Обновление конфигурации БД
-      # Конфигуратором подпись пересчитывает.
-      - name: Пересчитать подпись конфигурации (Конфигуратор /UpdateDBCfg)
-        shell: pwsh
-        run: |
-          $иб = Join-Path (Get-Location).Path 'file-db'
-          $лог = Join-Path (Get-Location).Path 'update-db.log'
-          $p = Start-Process -NoNewWindow -PassThru -Wait 1cv8.exe `
-            -ArgumentList "DESIGNER /F `"$иб`" /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out `"$лог`""
-          Write-Host "1cv8.exe /UpdateDBCfg: код $($p.ExitCode)"
-          if (Test-Path $лог) { Get-Content $лог -Encoding UTF8 -Raw }
-
-      # Файловая ИБ: автономный сервер (ibsrv) не нужен. Пути — абсолютные
-      # (ibcmd и 1cv8c по-разному разрешают относительные). Запуск с таймаутом:
-      # без него 1cv8c на ошибке подключения молча висит до лимита job.
+      # Запуск — через автономный сервер (ibsrv) и тонкий клиент по /WS, как в
+      # CI самого YaxUnit. В файловом режиме (/F) 1cv8c на ИБ, собранной ibcmd,
+      # завершается кодом 1 с «Цифровая подпись конфигурации неверна» ещё до
+      # старта ЮТ; через сервер прогон идёт.
       - name: Запуск тестов (RunUnitTests)
         shell: pwsh
         run: |
           Get-Content tests/yaxunit-config.json -Encoding UTF8 | Select-Object -First 8
           $корень = (Get-Location).Path
           $иб = Join-Path $корень 'file-db'
-          $настройки = Join-Path $корень 'tests\yaxunit-config.json'
-          $аргументы = "/F `"$иб`" /C`"RunUnitTests=$настройки`" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log"
+
+          $сервер = Start-Process -NoNewWindow -PassThru ibsrv.exe -ArgumentList "--db-path=`"$иб`""
+          Write-Host "ibsrv запущен, PID $($сервер.Id)"
+
+          $портОткрыт = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            $попытка = New-Object Net.Sockets.TcpClient
+            try { $попытка.Connect('localhost', 8314); $портОткрыт = $true; break }
+            catch { Start-Sleep -Seconds 1 }
+            finally { $попытка.Dispose() }
+          }
+          if (-not $портОткрыт) {
+            Get-Process ibsrv -ErrorAction SilentlyContinue |
+              Select-Object Name, Id, StartTime | Format-Table -AutoSize | Out-String | Write-Host
+            throw 'ibsrv не открыл порт 8314'
+          }
+
+          $аргументы = "/WS `"http://localhost:8314`" /C`"RunUnitTests=$корень\tests\yaxunit-config.json`" /L ru /VL ru_RU /DisableStartupDialogs /DisableStartupMessages /DisableUnrecoverableErrorMessage /Out output.log"
           $запуск = Start-Process -NoNewWindow -PassThru 1cv8c.exe -ArgumentList $аргументы
           Write-Host "1cv8c запущен, PID $($запуск.Id)"
           if (-not $запуск.WaitForExit(480000)) {
@@ -235,6 +241,16 @@ jobs:
           if (-not (Test-Path report.xml)) { throw 'YaxUnit не сформировал report.xml — прогон не состоялся' }
           $итог = ([xml](Get-Content report.xml -Raw -Encoding UTF8)).testsuites
           Write-Host "YaxUnit: тестов $($итог.tests), падений $($итог.failures), ошибок $($итог.errors)"
+
+      - name: Остановить ibsrv
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Get-Process ibsrv -ErrorAction SilentlyContinue | ForEach-Object {
+            Write-Host "Останавливаю ibsrv (PID $($_.Id))"
+            Stop-Process -Id $_.Id -Force
+          }
 
       - name: Лог выполнения и лог платформы
         if: always()
