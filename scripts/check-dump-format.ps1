@@ -19,7 +19,8 @@ Caption не входит в состав объекта метаданных Co
 `zod_1c` и `zod_1c_tests` без ошибок.
 
 .PARAMETER Roots
-Каталоги выгрузок, по умолчанию `src` и `tests` в корне репозитория.
+Каталоги выгрузок, по умолчанию `src`, `tests` и `ci/base-config` в корне
+репозитория.
 
 .EXAMPLE
 pwsh scripts/check-dump-format.ps1
@@ -38,7 +39,7 @@ if (-not $here) {
 }
 $repoRoot = Split-Path -Parent $here
 if (-not $Roots -or $Roots.Count -eq 0) {
-    $Roots = @('src', 'tests')
+    $Roots = @('src', 'tests', 'ci/base-config')
 }
 
 $expectedFormat = '2.20'

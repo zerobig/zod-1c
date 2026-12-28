@@ -52,7 +52,6 @@
 			<ScriptVariant>Russian</ScriptVariant>
 			<Vendor/>
 			<Version>0.5.0</Version>
-			<DefaultLanguage>Language.Русский</DefaultLanguage>
 			<BriefInformation/>
 			<DetailedInformation/>
 			<Copyright/>
@@ -61,7 +60,6 @@
 			<InterfaceCompatibilityMode>TaxiEnableVersion8_2</InterfaceCompatibilityMode>
 		</Properties>
 		<ChildObjects>
-			<Language>Русский</Language>
 			<CommonModule>Zod_JSONPointerТесты</CommonModule>
 			<CommonModule>Zod_БулевоТесты</CommonModule>
 			<CommonModule>Zod_ДатаТесты</CommonModule>
