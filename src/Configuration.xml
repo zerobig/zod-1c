@@ -66,6 +66,7 @@
 			<CommonModule>ZodЯдро</CommonModule>
 			<CommonModule>ZodПриведение</CommonModule>
 			<CommonModule>ZodПсевдонимы</CommonModule>
+			<CommonModule>ZodРезолвер</CommonModule>
 			<CommonModule>ZodРегексы</CommonModule>
 			<CommonModule>ZodТипы</CommonModule>
 			<CommonModule>__typedbsl_runtime_server_zod_1c</CommonModule>
