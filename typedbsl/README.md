@@ -77,6 +77,15 @@ dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
   test --project typedbsl\tests\typedbsl.json --strict --lint
 ```
 
+Прогон в OneScript зависит от культуры процесса: `Строка(Тип("Структура"))`
+даёт `Структура` только на русской культуре, на инвариантной (Linux-раннер CI)
+— `Structure` / `ValueTable` (`BilingualString.UseRussianLocale` в OneScript).
+Поэтому в `.tbsl`-кейсах имя платформенного типа в ожидании собирается
+`Строка(Тип(...))`, а не литералом (находка F-5,
+[`docs/typedbsl-findings.md`](docs/typedbsl-findings.md)). В 1С имя типа
+печатается по языку ИБ, и YaxUnit-тесты (`../tests/`) по-прежнему сравнивают
+литерал `'ТаблицаЗначений'` в русской ИБ.
+
 ## Каркас расширения и релиз
 
 `../src/` — выгрузка Конфигуратора: расширение `zod_1c` (`AddOn`) с метаданными
