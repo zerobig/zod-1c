@@ -126,6 +126,42 @@ ibcmd infobase config save --db-path=file-db --extension=zod_1c zod-1c_0.6.0.cfe
 release notes из `CHANGELOG.md` (`scripts/changelog-section.ps1`) и публикует
 GitHub Release.
 
+## Пакет TypedBSL (каталог)
+
+Кроме `.cfe`, библиотека поставляется пакетом `zod-1c` из каталога
+`zerobig/TypedBSL.registry` (`typedbsl package add zod-1c`, нужен TypedBSL >=
+0.10.0-beta): потребителю приезжают исходники, а компилирует их он сам. Что
+получает потребитель и какие объекты создаёт — `../README.md`, раздел «Пакет
+TypedBSL». Со стороны библиотеки:
+
+- `"name": "zod-1c"` в манифесте — имя пакета в каталоге (по нему ищутся уже
+  опубликованные версии) и суффикс runtime-модуля
+  `__typedbsl_runtime_server_zod_1c` в сборке `.cfe`;
+- `Zod_Схема` — `"kind": "object-module"`,
+  `"config-path": "DataProcessor.Zod_Схема"`: в пакетной поставке обработку
+  создаёт потребитель (модуль объекта ложится в
+  `out/DataProcessors/Zod_Схема/Ext/ObjectModule.bsl`), поэтому это шаг его
+  развёртывания. `"publish": false` не нужен ни одному модулю манифеста — в
+  поставку идут все одиннадцать;
+- runtime-диспетчер в пакетной сборке свой у потребителя: сгенерированный код
+  зовёт правила через `__typedbsl_runtime_server_<проект потребителя>`, поэтому
+  `__typedbsl_runtime_server_zod_1c` нужен только `.cfe`.
+
+Запись каталога (`packages/zod-1c.json`) собирает CLI — версия прибита к
+коммиту, а `contentHash` считается по закоммиченным файлам `typedbsl/`, так что
+правка в пакете требует новой версии в каталоге:
+
+```powershell
+dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
+  package publish --version 0.6.0 --path typedbsl --out packages\zod-1c.json
+```
+
+Из каталога команда берёт описание и репозиторий (если запись уже есть) и
+проверяет, что опубликованная версия не изменилась. Дальше — PR в
+`zerobig/TypedBSL.registry`: `node scripts/build-index.mjs` (пересобрать
+`index.json`) и `node scripts/validate.mjs --verify-hashes` — `contentHash`
+сверяется с архивом коммита на GitHub, поэтому коммит должен быть в `origin`.
+
 ## Что показали пробы (факты, а не предположения)
 
 1. **Методы в generic-Record запрещены** (P2-10), а `Расширить<Record, …>`
