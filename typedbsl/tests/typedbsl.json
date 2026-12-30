@@ -8,6 +8,8 @@
         { "file": "../src/ZodПриведение.tbsl", "name": "ZodПриведение", "kind": "server-common" },
         { "file": "../src/ZodПсевдонимы.tbsl", "name": "ZodПсевдонимы", "kind": "server-common" },
         { "file": "../src/ZodРезолвер.tbsl", "name": "ZodРезолвер", "kind": "server-common" },
+        { "file": "../src/ZodИзвлечение.tbsl", "name": "ZodИзвлечение", "kind": "server-common" },
+        { "file": "../src/ZodПреобразования.tbsl", "name": "ZodПреобразования", "kind": "server-common" },
         { "file": "ТестыЯдро.tbsl", "name": "ТестыЯдро", "kind": "server-common" },
         { "file": "ТестыСтрока.tbsl", "name": "ТестыСтрока", "kind": "server-common" },
         { "file": "ТестыОбъект.tbsl", "name": "ТестыОбъект", "kind": "server-common" },
@@ -37,7 +39,9 @@
         { "file": "ТестыРезолверЗначений.tbsl", "name": "ТестыРезолверЗначений", "kind": "server-common" },
         { "file": "ТестыРезолвер.tbsl", "name": "ТестыРезолвер", "kind": "server-common" },
         { "file": "ТестыЭкземпляр.tbsl", "name": "ТестыЭкземпляр", "kind": "server-common" },
-        { "file": "ТестыФорматы.tbsl", "name": "ТестыФорматы", "kind": "server-common" }
+        { "file": "ТестыФорматы.tbsl", "name": "ТестыФорматы", "kind": "server-common" },
+        { "file": "ТестыИзвлечение.tbsl", "name": "ТестыИзвлечение", "kind": "server-common" },
+        { "file": "ТестыПреобразования.tbsl", "name": "ТестыПреобразования", "kind": "server-common" }
     ],
     "tests": [ "launcher.os" ]
 }

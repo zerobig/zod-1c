@@ -80,7 +80,9 @@
 			<CommonModule>Zod_ПроверкаСКонтекстомТесты</CommonModule>
 			<CommonModule>Zod_ПсевдонимыТесты</CommonModule>
 			<CommonModule>Zod_РезолверЗначенийТесты</CommonModule>
+			<CommonModule>Zod_ИзвлечениеТесты</CommonModule>
 			<CommonModule>Zod_ПриведениеТесты</CommonModule>
+			<CommonModule>Zod_ПреобразованияТесты</CommonModule>
 			<CommonModule>Zod_ПреобразоватьТесты</CommonModule>
 			<CommonModule>Zod_СоздатьПустойТесты</CommonModule>
 			<CommonModule>Zod_СтрокаТесты</CommonModule>

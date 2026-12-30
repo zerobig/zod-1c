@@ -66,6 +66,8 @@
 			<CommonModule>ZodЯдро</CommonModule>
 			<CommonModule>ZodПриведение</CommonModule>
 			<CommonModule>ZodПсевдонимы</CommonModule>
+			<CommonModule>ZodИзвлечение</CommonModule>
+			<CommonModule>ZodПреобразования</CommonModule>
 			<CommonModule>ZodРезолвер</CommonModule>
 			<CommonModule>ZodРегексы</CommonModule>
 			<CommonModule>ZodТипы</CommonModule>
