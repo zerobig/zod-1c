@@ -10,6 +10,7 @@
         { "file": "src/ZodРезолвер.tbsl", "name": "ZodРезолвер", "kind": "server-common" },
         { "file": "src/ZodИзвлечение.tbsl", "name": "ZodИзвлечение", "kind": "server-common" },
         { "file": "src/ZodПреобразования.tbsl", "name": "ZodПреобразования", "kind": "server-common" },
+        { "file": "src/ZodПеречисления.tbsl", "name": "ZodПеречисления", "kind": "server-common" },
         { "file": "src/Zod_Схема.tbsl", "name": "Zod_Схема", "kind": "object-module", "config-path": "DataProcessor.Zod_Схема" },
         { "file": "src/Zod.tbsl", "name": "Zod", "kind": "server-common" },
         { "file": "src/ZodТипы.tbsl", "name": "ZodТипы", "kind": "server-common" }

@@ -68,6 +68,7 @@
 			<CommonModule>ZodПсевдонимы</CommonModule>
 			<CommonModule>ZodИзвлечение</CommonModule>
 			<CommonModule>ZodПреобразования</CommonModule>
+			<CommonModule>ZodПеречисления</CommonModule>
 			<CommonModule>ZodРезолвер</CommonModule>
 			<CommonModule>ZodРегексы</CommonModule>
 			<CommonModule>ZodТипы</CommonModule>
