@@ -18,7 +18,7 @@
 ## Pull request
 
 1. Форкните репозиторий.
-2. Создайте ветку от `typedbsl` — там живёт текущая версия библиотеки.
+2. Создайте ветку от `main` — там живёт текущая версия библиотеки.
 3. Внесите изменения. По возможности добавьте тесты: `.tbsl`-кейсы в
    `typedbsl/tests/` и/или модуль YaxUnit в `tests/`
    (см. [tests/README.md](tests/README.md)).
@@ -33,7 +33,9 @@
 - `typedbsl/` — исходники библиотеки на TypedBSL (`.tbsl`): проект
   `typedbsl/typedbsl.json`, кейсы `typedbsl/tests/*.tbsl`, заметки
   разработчика `typedbsl/README.md`, архитектура, плагины и находки —
-  `typedbsl/docs/`.
+  `typedbsl/docs/`; вклад метаданных пакета (`provides.metadata`) —
+  `typedbsl/metadata/` (копии объектов каркаса, `build-ext.ps1` сверяет их
+  с `src/`).
 - `src/` — каркас расширения `zod_1c`: метаданные и пустые тексты модулей,
   тексты подставляет сборка (`scripts/build-ext.ps1`).
 - `tests/` — расширение `zod_1c_tests`: тесты YaxUnit, фикстуры,
@@ -56,7 +58,7 @@ dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
   test --project typedbsl\tests\typedbsl.json --strict --lint
 
 # выгрузка расширения: каркас src/ + скомпилированные модули (BOM), версия
-pwsh scripts\build-ext.ps1 -CompiledDir build\out -Version 0.5.0
+pwsh scripts\build-ext.ps1 -CompiledDir build\out -Version 0.7.0
 
 # регрессии: переменные модуля в общих модулях, формат выгрузок, uuid расширений
 pwsh scripts\check-common-module-vars.ps1
