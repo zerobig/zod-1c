@@ -21,8 +21,10 @@ env:
   # TypedBSL закреплён коммитом: бета-релизы отстают от main, а находки
   # (typedbsl/docs/typedbsl-findings.md) проверены на конкретной сборке.
   # Обновляя пин, перепроверьте находки B-*/F-* из этого файла.
+  # 35415bd — манифест пакета версии 3 и «provides.metadata» (вклад метаданных
+  # пакета; войдёт в v0.12.0-beta, до её выхода — коммит main).
   TYPEDBSL_REPO: zerobig/TypedBSL
-  TYPEDBSL_REF: 4d592cf22bed31b231d123ca43ba390759ad548a
+  TYPEDBSL_REF: 35415bd4d1a11c25085a67056a6fd9513c38a093
   ONESCRIPT_VERSION: 2.2.0
 
 jobs:

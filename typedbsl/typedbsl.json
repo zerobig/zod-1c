@@ -1,7 +1,10 @@
 {
-    "version": 1,
+    "version": 3,
     "name": "zod-1c",
     "metadata": "../src/",
+    "provides": {
+        "metadata": "metadata"
+    },
     "modules": [
         { "file": "src/ZodРегексы.tbsl", "name": "ZodРегексы", "kind": "server-common" },
         { "file": "src/ZodЯдро.tbsl", "name": "ZodЯдро", "kind": "server-common" },

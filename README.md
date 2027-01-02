@@ -44,29 +44,36 @@ runtime-модуль `__typedbsl_runtime_server_zod_1c`: он обязателе
 
 Если проект собирается TypedBSL, библиотеку можно подключить пакетом из
 каталога [TypedBSL.registry](https://github.com/zerobig/TypedBSL.registry) —
-нужен TypedBSL >= 0.10.0-beta (менеджер пакетов):
+нужен TypedBSL >= 0.12.0-beta (менеджер пакетов и вклад метаданных пакета):
 
 ```powershell
-typedbsl package add zod-1c    # зависимость в typedbsl.json, lock-файл и .typedbsl/zod-1c
+typedbsl package add zod-1c    # зависимость в typedbsl.json, lock-файл и .typedbsl/packages/zod-1c
 typedbsl package install       # после клонирования: по typedbsl.lock.json
 ```
 
 Дальше проект собирается как обычно, и компиляция сама приносит модули
 библиотеки: в `--out-dir` рядом с вашими появляются `Zod*.bsl` и
-`DataProcessors/Zod_Схема/Ext/ObjectModule.bsl`. Пакет — это исходники, поэтому
-**объекты конфигурации создаёт потребитель** (в `.cfe` они приезжают готовыми):
+`DataProcessors/Zod_Схема/Ext/ObjectModule.bsl`. Метаданные пакета приезжают
+вместе с ним (`provides.metadata` в манифесте): обработку `Zod_Схема` заводить
+руками не нужно — `Обработки.Zod_Схема` и `Обработки.Zod_Схема.Создать()` уже
+видны компилятору, а состав вклада показывает `typedbsl metadata list`.
+Общие модули и runtime-диспетчер (**своего** проекта) потребитель создаёт сам:
 
 | Что создать в конфигурации | Текст модуля |
 |---|---|
 | общие модули `Zod`, `ZodЯдро`, `ZodРегексы`, `ZodПриведение`, `ZodПсевдонимы`, `ZodРезолвер`, `ZodИзвлечение`, `ZodПреобразования`, `ZodПеречисления`, `ZodТипы` (Сервер + Внешнее соединение) | одноимённые `<out>/Zod*.bsl` |
-| обработка `Zod_Схема` → модуль объекта | `<out>/DataProcessors/Zod_Схема/Ext/ObjectModule.bsl` |
 | общий модуль runtime-диспетчера **своего** проекта (Сервер + Внешнее соединение) | `<out>/__typedbsl_runtime_server_<проект>.bsl` |
 
 Две особенности пакетной поставки:
 
-- обработка `Zod_Схема` обязательна: это `object-module` с
-  `config-path: DataProcessor.Zod_Схема` в `typedbsl/typedbsl.json`, без неё
-  `Zod.Строки()` и остальные фабрики падают в рантайме («обработка не найдена»);
+- обработку `Zod_Схема` в дерево выгрузки пакет пока не кладёт (материализация
+  вклада — этап CFG-2 в TypedBSL 0.13): чтобы объект был в вашей конфигурации в
+  рантайме, положите `DataProcessors/Zod_Схема.xml` из
+  `.typedbsl/packages/zod-1c/<версия>/metadata/` в свою выгрузку. `uuid` в нём
+  тот же, что во вкладе, поэтому это один и тот же объект; обработка, созданная
+  руками с другим `uuid`, даёт ошибку `metadata-contribution-conflict`. Без
+  обработки в конфигурации `Zod.Строки()` и остальные фабрики падают в рантайме
+  («обработка не найдена»);
 - runtime-модуль нужен свой, проекта-потребителя: сгенерированный код библиотеки
   вызывает правила через диспетчер того проекта, в котором компилировался, —
   `__typedbsl_runtime_server_zod_1c` из `.cfe` здесь не нужен и не должен
@@ -113,12 +120,12 @@ dotnet <TypedBSL>\src\TypedBsl.Cli\bin\Debug\net8.0\TypedBsl.Cli.dll `
   --project typedbsl\typedbsl.json --strict --lint --out-dir out
 
 # каркас расширения + скомпилированные модули (BOM, версия, проверки полноты)
-pwsh scripts\build-ext.ps1 -CompiledDir build\out -Version 0.6.0
+pwsh scripts\build-ext.ps1 -CompiledDir build\out -Version 0.7.0
 
 # .cfe собирает только платформа
 ibcmd infobase create --db-path=file-db
 ibcmd infobase config import --db-path=file-db --extension=zod_1c build\ext
-ibcmd infobase config save --db-path=file-db --extension=zod_1c zod-1c_0.6.0.cfe
+ibcmd infobase config save --db-path=file-db --extension=zod_1c zod-1c_0.7.0.cfe
 ```
 
 Тесты: кейсы `.tbsl` (`dotnet ...\TypedBsl.Cli.dll test --project typedbsl\tests\typedbsl.json`)

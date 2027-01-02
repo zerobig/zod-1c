@@ -17,7 +17,10 @@
   3. подставляет `-Version` в `<Version>` конфигурации расширения — платформа
      не даст обновить расширение на версию, не большую установленной;
   4. проверяет полноту: у каждого общего модуля и обработки каркаса есть
-     непустой текст, и ни один скомпилированный модуль не лёг «в пустоту».
+     непустой текст, и ни один скомпилированный модуль не лёг «в пустоту»;
+  5. сверяет вклад метаданных пакета `typedbsl/metadata/` с каркасом: файлы
+     вклада — копии объектов `src/` (один объект, один `uuid`), поэтому
+     разошедшийся файл — ошибка сборки.
 
 .PARAMETER CompiledDir
 Каталог, куда `typedbsl --project <...> --out-dir` положил сгенерированный BSL.
@@ -177,6 +180,28 @@ if (Test-Path -LiteralPath $dpDir) {
         }
     }
 }
+# 5. Вклад метаданных пакета (provides.metadata) — копия объектов каркаса.
+$contribCount = 0
+$contribDir = Join-Path (Join-Path $repoRoot 'typedbsl') 'metadata'
+if (Test-Path -LiteralPath $contribDir) {
+    foreach ($file in @(Get-ChildItem -LiteralPath $contribDir -Recurse -File -Filter '*.xml')) {
+        $contribCount++
+        $rel = $file.FullName.Substring($contribDir.Length).TrimStart('\') -replace '\\', '/'
+        $mirror = $srcRoot
+        foreach ($part in $rel.Split('/')) {
+            $mirror = Join-Path $mirror $part
+        }
+        if (-not (Test-Path -LiteralPath $mirror)) {
+            $problems.Add("вклад метаданных: в каркасе нет объекта для $rel")
+            continue
+        }
+        $inPackage = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        $inScaffold = (Get-FileHash -LiteralPath $mirror -Algorithm SHA256).Hash
+        if ($inPackage -ne $inScaffold) {
+            $problems.Add("вклад метаданных разошёлся с каркасом: $rel")
+        }
+    }
+}
 if ($problems.Count -gt 0) {
     $problems | ForEach-Object { Write-Host "  $_" -ForegroundColor Red }
     Fail 'выгрузка расширения неполная'
@@ -185,4 +210,5 @@ if ($problems.Count -gt 0) {
 Write-Host "Выгрузка расширения собрана: $outFull"
 Write-Host "  версия: $Version"
 Write-Host "  разложено модулей: $($placed.Count)"
+Write-Host "  вклад метаданных пакета: объектов $contribCount"
 $placed | ForEach-Object { Write-Host "    $_" }

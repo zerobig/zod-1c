@@ -1,6 +1,7 @@
 ﻿<#
 .SYNOPSIS
-Проверяет, что выгрузки расширений `src/` и `tests/` читаются платформой 8.3.27.
+Проверяет, что выгрузки расширений `src/`, `tests/`, `ci/base-config` и вклад
+метаданных пакета `typedbsl/metadata/` читаются платформой 8.3.27.
 
 .DESCRIPTION
 Платформа релизного конвейера (`.github/workflows/release.yml`,
@@ -19,8 +20,8 @@ Caption не входит в состав объекта метаданных Co
 `zod_1c` и `zod_1c_tests` без ошибок.
 
 .PARAMETER Roots
-Каталоги выгрузок, по умолчанию `src`, `tests` и `ci/base-config` в корне
-репозитория.
+Каталоги выгрузок, по умолчанию `src`, `tests`, `ci/base-config` и
+`typedbsl/metadata` в корне репозитория.
 
 .EXAMPLE
 pwsh scripts/check-dump-format.ps1
@@ -39,7 +40,7 @@ if (-not $here) {
 }
 $repoRoot = Split-Path -Parent $here
 if (-not $Roots -or $Roots.Count -eq 0) {
-    $Roots = @('src', 'tests', 'ci/base-config')
+    $Roots = @('src', 'tests', 'ci/base-config', 'typedbsl/metadata')
 }
 
 $expectedFormat = '2.20'
