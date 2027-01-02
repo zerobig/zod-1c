@@ -5,6 +5,39 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
 Проект придерживается [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.7.0] - 02.01.2027
+
+Пакет TypedBSL приносит метаданные: обработка `Zod_Схема` приезжает вместе с
+пакетом (вклад `provides.metadata`), ручной шаг «создайте обработку в своей
+конфигурации» из раздела «Пакет TypedBSL» убран. Публичный API не менялся;
+нужен TypedBSL >= 0.12.0-beta (манифест пакета — версия формата 3).
+
+### Добавлено
+
+- Вклад метаданных пакета: `typedbsl/metadata/DataProcessors/Zod_Схема.xml`
+  (раскладка выгрузки Конфигуратора, `uuid` тот же, что у
+  `src/DataProcessors/Zod_Схема.xml`) и `"version": 3` +
+  `"provides": { "metadata": "metadata" }` в `typedbsl/typedbsl.json` — вклад
+  метаданных TypedBSL (PKG-7a, v0.12.0-beta). Компилятору потребителя
+  `Обработки.Zod_Схема` виден сразу после `typedbsl package add zod-1c`; в
+  дерево выгрузки конфигурации вклад пока не материализуется (этап CFG-2), так
+  что `DataProcessors/Zod_Схема.xml` из
+  `.typedbsl/packages/zod-1c/<версия>/metadata/` потребитель кладёт в свою
+  выгрузку сам — `uuid` совпадает, поэтому конфликта
+  `metadata-contribution-conflict` нет.
+- `scripts/check-dump-format.ps1` проверяет и `typedbsl/metadata/`: формат
+  выгрузки 2.20, как у `src/`, `tests/` и `ci/base-config`.
+
+### Изменено
+
+- TypedBSL в CI и релизе закреплён на коммите `35415bd` (манифест версии 3 и
+  `provides.metadata`): прежний пин `4d592cf` такой манифест не читает.
+- Документация пакета (`README.md` §«Пакет TypedBSL», `typedbsl/README.md`):
+  требование TypedBSL >= 0.12.0-beta вместо 0.10.0-beta, обработка `Zod_Схема`
+  больше не шаг потребителя.
+- Каталог `zerobig/TypedBSL.registry`: опубликована версия `0.7.0` (пакет —
+  `typedbsl/`), версия `0.6.0` остаётся.
+
 ## [0.6.0] - 30.12.2026
 
 Схема «экземпляр типа платформы» (аналог `z.instanceof`), батч-резолвер значений
